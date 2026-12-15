@@ -12,10 +12,8 @@ private BigDecimal quantidadeNecessaria;
         this.ingrediente = ingrediente;
         this.quantidadeNecessaria = quantidadeNecessaria;
     }
-public BigDecimal adicionarIgrediente(){
-   BigDecimal quantidadeFinal = ingrediente.getEstoqueAtual().subtract(quantidadeNecessaria);
-   return quantidadeFinal;
-}
+
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof ItemReceita that)) return false;
