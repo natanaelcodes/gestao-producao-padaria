@@ -1,46 +1,44 @@
 package src.br.com.padaria.model;
 
 import src.br.com.padaria.enums.UnidadeMedida;
-import src.br.com.padaria.exception.EstoqueInsuficienteException;
 
 import java.math.BigDecimal;
-import java.math.BigInteger;
 
 public class Ingrediente {
-private String codigo;
-private String nome;
-private UnidadeMedida unidadedeMedida;
-private BigDecimal estoqueAtual;
-private BigDecimal estoqueMinimo;
+    private String codigo;
+    private String nome;
+    private UnidadeMedida unidadeMedida;
+    private BigDecimal estoqueMinimo;
 
-    public Ingrediente(String codigo, String nome, UnidadeMedida unidadedeMedida , BigDecimal estoqueAtual , BigDecimal estoqueMinimo) {
-        validarEstoque(estoqueAtual , estoqueMinimo);
-this.codigo = codigo;
+    public Ingrediente(String codigo, String nome, UnidadeMedida unidadeMedida, BigDecimal estoqueMinimo) {
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("Código do ingrediente é obrigatório.");
+        }
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Nome do ingrediente é obrigatório.");
+        }
+        if (unidadeMedida == null) {
+            throw new IllegalArgumentException("Unidade de medida é obrigatória.");
+        }
+        if (estoqueMinimo == null || estoqueMinimo.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Estoque mínimo não pode ser nulo ou negativo.");
+        }
+validarEstoqueMinimo(estoqueMinimo);
+        this.codigo = codigo;
         this.nome = nome;
-        this.estoqueAtual = estoqueAtual;
+        this.unidadeMedida = unidadeMedida;
         this.estoqueMinimo = estoqueMinimo;
-this.unidadedeMedida = unidadedeMedida;
     }
-    private void validarEstoque(BigDecimal estoqueAtual , BigDecimal estoqueMinimo) {
-        if (estoqueAtual == null || estoqueMinimo == null) {
-            throw new EstoqueInsuficienteException("Estoque atual e mínimo não podem ser nulos.");
+    public void alterarEstoqueMinimo(BigDecimal novoEstoqueminimo){
+        if (novoEstoqueminimo == null || novoEstoqueminimo.compareTo(BigDecimal.ZERO) <=0){
+            throw new IllegalArgumentException("Valor do novo estoque Inválido!");
         }
-
-        if (estoqueAtual.compareTo(estoqueMinimo) < 0) {
-            throw new EstoqueInsuficienteException(
-                    "Estoque insuficiente para " + nome + ". Atual: " + estoqueAtual + ", Mínimo: " + estoqueMinimo
-            );
-        }
+        this.estoqueMinimo = novoEstoqueminimo;
     }
-    public void baixarEstoque(BigDecimal quantidadeNecessaria) {
-        if (quantidadeNecessaria == null || quantidadeNecessaria.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Quantidade para baixa deve ser maior que zero.");
+    private void validarEstoqueMinimo(BigDecimal estoqueMinimo) {
+        if (estoqueMinimo == null || estoqueMinimo.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Estoque mínimo não pode ser nulo ou negativo.");
         }
-        if (this.estoqueAtual.compareTo(quantidadeNecessaria) < 0) {
-            throw new EstoqueInsuficienteException(
-                    "Estoque insuficiente de " + this.nome + ". Atual: " + this.estoqueAtual + ", Necessário: " + quantidadeNecessaria);
-        }
-        this.estoqueAtual = this.estoqueAtual.subtract(quantidadeNecessaria);
     }
     public String getCodigo() {
         return codigo;
@@ -50,17 +48,12 @@ this.unidadedeMedida = unidadedeMedida;
         return nome;
     }
 
-    public UnidadeMedida getUnidadedeMedida() {
-        return unidadedeMedida;
-    }
-
-    public BigDecimal getEstoqueAtual() {
-        return estoqueAtual;
+    public UnidadeMedida getUnidadeMedida() {
+        return unidadeMedida;
     }
 
     public BigDecimal getEstoqueMinimo() {
         return estoqueMinimo;
     }
 }
-
 
