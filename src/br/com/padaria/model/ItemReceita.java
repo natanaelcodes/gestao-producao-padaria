@@ -9,19 +9,27 @@ private Ingrediente ingrediente;
 private BigDecimal quantidadeNecessaria;
 
     public ItemReceita(Ingrediente ingrediente, BigDecimal quantidadeNecessaria) {
+
         this.ingrediente = ingrediente;
         this.quantidadeNecessaria = quantidadeNecessaria;
     }
-
-
-    @Override
-    public boolean equals(Object o) {
-        if (!(o instanceof ItemReceita that)) return false;
-        return Objects.equals(ingrediente, that.ingrediente);
+    public void alterarQuantidadeNecessaria(BigDecimal novaQuantidade) {
+        if (novaQuantidade == null || novaQuantidade.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("A quantidade necessária deve ser maior que zero.");
+        }
+        this.quantidadeNecessaria = novaQuantidade;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(ingrediente);
+    public Ingrediente getIngrediente() {
+        return ingrediente;
     }
+
+    public BigDecimal getQuantidadeNecessaria() {
+        return quantidadeNecessaria;
+    }
+
+
+
+
+
 }
