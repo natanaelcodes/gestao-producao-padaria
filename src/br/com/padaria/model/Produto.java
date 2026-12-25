@@ -6,13 +6,12 @@ import java.util.List;
 public class Produto {
 private Integer id;
 private String nome;
-private Integer rendimentoPorReceita;
-private List<ItemReceita> itensReceita= new ArrayList<>();
 
-    public Produto(Integer id, String nome, Integer rendimentoPorReceita) {
+
+    public Produto(Integer id, String nome) {
         this.id = id;
         this.nome = nome;
-        this.rendimentoPorReceita = rendimentoPorReceita;
+
     }
 
 }
