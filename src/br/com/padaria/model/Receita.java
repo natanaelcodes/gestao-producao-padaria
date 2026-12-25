@@ -18,6 +18,11 @@ public class Receita {
         this.nome = nome;
         this.rendimento = rendimento;
     }
+    public void adicionar(ItemReceita itemReceita){
+
+
+        itemReceitas.add(itemReceita);
+    }
     public Map<Ingrediente , BigDecimal> calcularQuantidadesParaRendimento(BigDecimal quantidadeDesejada){
         Map<Ingrediente , BigDecimal> quantidadesCalculadas= new HashMap<>();
         BigDecimal fatorEscala = quantidadeDesejada.divide(BigDecimal.valueOf(this.rendimento), 4, RoundingMode.HALF_UP);
