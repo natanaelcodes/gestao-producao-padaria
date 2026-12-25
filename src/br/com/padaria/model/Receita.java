@@ -12,11 +12,23 @@ public class Receita {
 
     public Receita(String nome, List<ItemReceita> itemReceitas, Integer rendimento) {
         this.itemReceitas = new ArrayList<>(itemReceitas);
-        validarIngredientesUnicos(this.itemReceitas);
+
 
 
         this.nome = nome;
         this.rendimento = rendimento;
+    }
+    public Map<Ingrediente , BigDecimal> calcularQuantidadesParaRendimento(BigDecimal quantidadeDesejada){
+        Map<Ingrediente , BigDecimal> quantidadesCalculadas= new HashMap<>();
+        BigDecimal fatorEscala = quantidadeDesejada.divide(BigDecimal.valueOf(this.rendimento), 4, RoundingMode.HALF_UP);
+        BigDecimal novoValorIgrediente;
+        for(ItemReceita i : itemReceitas){
+            novoValorIgrediente = i.getQuantidadeNecessaria().multiply(fatorEscala).setScale(3, RoundingMode.HALF_UP);
+            quantidadesCalculadas.put(i.getIngrediente() , novoValorIgrediente);
+
+
+        }
+        return quantidadesCalculadas;
     }
 
 }
