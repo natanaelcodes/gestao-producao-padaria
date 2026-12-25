@@ -12,7 +12,7 @@ public class Receita {
 
     public Receita(String nome, List<ItemReceita> itemReceitas, Integer rendimento) {
         this.itemReceitas = new ArrayList<>(itemReceitas);
-
+validarIngredientesUnicos(this.itemReceitas);
 
 
         this.nome = nome;
@@ -22,6 +22,26 @@ public class Receita {
 
 
         itemReceitas.add(itemReceita);
+    }
+    private boolean existeIngrediente(String codigo){
+        for (ItemReceita i : itemReceitas){
+            if (i.getIngrediente().getCodigo().equals(codigo)){
+                return true;
+            }
+        }
+        return false;
+    }
+    private void validarIngredientesUnicos(List<ItemReceita> itens) {
+        Set<String> codigosIngredientes = new HashSet<>();
+
+        for (ItemReceita item : itens) {
+            String codigo = item.getIngrediente().getCodigo();
+
+            if (!codigosIngredientes.add(codigo)) {
+                throw new IllegalArgumentException(
+                        "A receita não pode possuir o mesmo ingrediente mais de uma vez.");
+            }
+        }
     }
     public Map<Ingrediente , BigDecimal> calcularQuantidadesParaRendimento(BigDecimal quantidadeDesejada){
         Map<Ingrediente , BigDecimal> quantidadesCalculadas= new HashMap<>();
