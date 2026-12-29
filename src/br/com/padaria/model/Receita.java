@@ -1,4 +1,4 @@
-package src.br.com.padaria.model;
+package br.com.padaria.model;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

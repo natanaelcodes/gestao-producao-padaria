@@ -1,4 +1,4 @@
-package src.br.com.padaria.model;
+package br.com.padaria.model;
 
 import src.br.com.padaria.enums.UnidadeMedida;
 

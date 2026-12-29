@@ -1,4 +1,4 @@
-package src.application;
+package br.com.padaria.application;
 
 public class Main {
     public static void main(String[] args) {
