@@ -8,20 +8,53 @@ public class Receita {
     private String id;
     private String nome;
     private List<ItemReceita> itemReceitas;
-    private Integer rendimento;
+    private BigDecimal rendimento;
 
-    public Receita(String nome, List<ItemReceita> itemReceitas, Integer rendimento) {
+    public Receita(String id , String nome, List<ItemReceita> itemReceitas, BigDecimal rendimento) {
+        if(itemReceitas == null || itemReceitas.isEmpty()){
+            throw new IllegalArgumentException("A lista de Ingredientes não pode estar vazia!");
+        }
+        if (nome == null || nome.isBlank() || id == null || id.isBlank()){
+            throw new IllegalArgumentException("Valores inválidos!");
+        }
+        if (rendimento == null || rendimento.compareTo(BigDecimal.ZERO) <= 0) {
+throw new IllegalArgumentException("Valor de rendimento inválido!");
+        }
         this.itemReceitas = new ArrayList<>(itemReceitas);
 validarIngredientesUnicos(this.itemReceitas);
 
-
+        this.id = id;
         this.nome = nome;
         this.rendimento = rendimento;
     }
     public void adicionar(ItemReceita itemReceita){
 
-
+if(itemReceita == null || existeIngrediente(itemReceita.getIngrediente().getCodigo())){
+    throw new IllegalArgumentException("Não é possivel realizar essa operação!");
+}
         itemReceitas.add(itemReceita);
+    }
+    public void remover(String codigoIngrediente){
+        ItemReceita itemEncontrado = null;
+        if (codigoIngrediente == null || codigoIngrediente.isBlank() || itemReceitas.isEmpty()) {
+            throw new IllegalArgumentException("Não é possivel remover esse Ingrediente!");
+        }
+
+
+for (ItemReceita item : itemReceitas){
+    if(item.getIngrediente().getCodigo().equals(codigoIngrediente)){
+        itemEncontrado = item;
+        break;
+    }
+}
+        if (itemEncontrado == null){
+            throw new IllegalArgumentException("Ingrediente não encontrado na receita!");
+        }
+if (itemReceitas.size() == 1){
+    throw new IllegalStateException("A lista não pode ser vazia!");
+}
+
+itemReceitas.remove(itemEncontrado);
     }
     private boolean existeIngrediente(String codigo){
         for (ItemReceita i : itemReceitas){
@@ -45,7 +78,7 @@ validarIngredientesUnicos(this.itemReceitas);
     }
     public Map<Ingrediente , BigDecimal> calcularQuantidadesParaRendimento(BigDecimal quantidadeDesejada){
         Map<Ingrediente , BigDecimal> quantidadesCalculadas= new HashMap<>();
-        BigDecimal fatorEscala = quantidadeDesejada.divide(BigDecimal.valueOf(this.rendimento), 4, RoundingMode.HALF_UP);
+        BigDecimal fatorEscala = quantidadeDesejada.divide(rendimento);
         BigDecimal novoValorIgrediente;
         for(ItemReceita i : itemReceitas){
             novoValorIgrediente = i.getQuantidadeNecessaria().multiply(fatorEscala).setScale(3, RoundingMode.HALF_UP);
